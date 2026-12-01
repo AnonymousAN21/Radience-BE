@@ -4,7 +4,9 @@ import cors from 'cors';
 import { db } from './prisma/db.js';
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: ["http://localhost:5173"]
+}));
 app.use(express.json());
 
 // Buang passwordPribadi dari data yang dikirim ke klien
