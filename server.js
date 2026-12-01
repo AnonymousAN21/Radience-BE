@@ -7,7 +7,6 @@ const app = express();
 app.use(cors({
     origin: ["http://localhost:5173", "http://radiance26.vercel.app"],
     methods: ["POST", "GET", "PUT", "PATCH"],
-    credentials: true
 }));
 app.use(express.json());
 
