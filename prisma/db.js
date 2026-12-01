@@ -1,10 +1,10 @@
 import 'dotenv/config';
-import sqlite from '@prisma/orm-sqlite/runtime';
-import { contractFromJson } from '@prisma/orm-sqlite/static';
+import postgres from '@prisma/orm-postgres/runtime';
+import { contractFromJson } from '@prisma/orm-postgres/static';
 import contractJson from './contract.json' with { type: 'json' };
 
 export const contract = contractFromJson(contractJson);
-export const db = sqlite({
+export const db = postgres({
     contract,
-    path: './dev.db',
+    url: process.env.DATABASE_URL,
 });

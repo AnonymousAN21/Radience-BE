@@ -1,59 +1,59 @@
 {
   "schemaVersion": "1",
   "targetFamily": "sql",
-  "target": "sqlite",
-  "profileHash": "260b8608d1aacaf1f690779a6cff39a12947c599597c5ba464ca75b9e775df53",
+  "target": "postgres",
+  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
     "Member": {
       "model": "Member",
-      "namespace": "__unbound__"
+      "namespace": "public"
     }
   },
   "domain": {
     "namespaces": {
-      "__unbound__": {
+      "public": {
         "models": {
           "Member": {
             "fields": {
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "sqlite/integer@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
               "isiPesan": {
                 "nullable": false,
                 "type": {
-                  "codecId": "sqlite/text@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "nama": {
                 "nullable": false,
                 "type": {
-                  "codecId": "sqlite/text@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "passwordPribadi": {
                 "nullable": true,
                 "type": {
-                  "codecId": "sqlite/text@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "sudahDibaca": {
                 "nullable": false,
                 "type": {
-                  "codecId": "sqlite/integer@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
               "usernameDefault": {
                 "nullable": false,
                 "type": {
-                  "codecId": "sqlite/text@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               }
@@ -80,7 +80,7 @@
                   "column": "usernameDefault"
                 }
               },
-              "namespaceId": "__unbound__",
+              "namespaceId": "public",
               "table": "Member"
             }
           }
@@ -90,14 +90,14 @@
   },
   "storage": {
     "namespaces": {
-      "__unbound__": {
+      "public": {
         "entries": {
           "table": {
             "Member": {
               "columns": {
                 "id": {
-                  "codecId": "sqlite/integer@1",
-                  "dataType": "sqlite/integer",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "default": {
                     "expression": "autoincrement()",
                     "kind": "function"
@@ -105,32 +105,32 @@
                   "nullable": false
                 },
                 "isiPesan": {
-                  "codecId": "sqlite/text@1",
-                  "dataType": "sqlite/text",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "nama": {
-                  "codecId": "sqlite/text@1",
-                  "dataType": "sqlite/text",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "passwordPribadi": {
-                  "codecId": "sqlite/text@1",
-                  "dataType": "sqlite/text",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": true
                 },
                 "sudahDibaca": {
-                  "codecId": "sqlite/integer@1",
-                  "dataType": "sqlite/integer",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "default": {
                     "kind": "literal",
-                    "value": "0"
+                    "value": 0
                   },
                   "nullable": false
                 },
                 "usernameDefault": {
-                  "codecId": "sqlite/text@1",
-                  "dataType": "sqlite/text",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 }
               },
@@ -151,21 +151,38 @@
             }
           }
         },
-        "id": "__unbound__"
+        "id": "public",
+        "kind": "postgres-schema"
       }
     },
-    "storageHash": "74601361f1b7f37e5a2a58f93ea151364982df3348c3d3eec5c9b47b9caee648"
+    "storageHash": "661baa91b2857d7634bdc258401bf093a543bc3b4ed8f7d5edfcf094b65807cb"
   },
   "capabilities": {
-    "sql": {
-      "foreignKeys": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
+    "postgres": {
+      "distinctOn": true,
+      "forKeyShare": true,
+      "forNoKeyUpdate": true,
       "jsonAgg": true,
+      "lateral": true,
       "limit": true,
       "orderBy": true,
       "returning": true
+    },
+    "sql": {
+      "checkConstraint": true,
+      "defaultInInsert": true,
+      "enums": true,
+      "forShare": true,
+      "forUpdate": true,
+      "insertOnConflictSkip": true,
+      "insertOnConflictTarget": true,
+      "insertOnConflictWithoutTarget": true,
+      "lateral": true,
+      "lockNowait": true,
+      "lockOf": true,
+      "lockSkipLocked": true,
+      "returning": true,
+      "scalarList": true
     }
   },
   "extensions": {},

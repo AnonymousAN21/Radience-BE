@@ -38,7 +38,7 @@ app.post('/api/login', (req, res) => {
 // ===== Admin =====
 app.get('/api/members', requireAdmin, async (req, res) => {
     try {
-        const members = await db.orm.Member.all();
+        const members = await db.orm.public.Member.all();
         res.json(members.map(publicMember));
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -51,15 +51,16 @@ app.post('/api/members', requireAdmin, async (req, res) => {
         return res.status(400).json({ message: 'Nama dan username wajib diisi' });
     }
     try {
-        const created = await db.orm.Member.create({
+        const created = await db.orm.public.Member.create({
             nama: nama.trim(),
             usernameDefault: usernameDefault.trim(),
             isiPesan: isiPesan ?? '',
             sudahDibaca: 0,
         });
         res.json(publicMember(created));
-    } catch (error) {
-        res.status(400).json({ message: 'Username sudah dipakai atau data tidak valid' });
+        } catch (error) {
+        console.error('Gagal menambah member:', error);
+        res.status(400).json({ message: 'Gagal: ' + error.message });
     }
 });
 
@@ -75,7 +76,7 @@ app.put('/api/members/:id', requireAdmin, async (req, res) => {
             data.passwordPribadi = null;
             data.sudahDibaca = 0;
         }
-        const updated = await db.orm.Member.where({ id }).update(data);
+        const updated = await db.orm.public.Member.where({ id }).update(data);
         res.json(publicMember(updated));
     } catch (error) {
         res.status(400).json({ message: error.message });
@@ -85,7 +86,7 @@ app.put('/api/members/:id', requireAdmin, async (req, res) => {
 app.delete('/api/members/:id', requireAdmin, async (req, res) => {
     const id = Number(req.params.id);
     try {
-        await db.orm.Member.where({ id }).delete();
+        await db.orm.public.Member.where({ id }).delete();
         res.json({ success: true });
     } catch (error) {
         res.status(400).json({ message: error.message });
@@ -96,7 +97,7 @@ app.delete('/api/members/:id', requireAdmin, async (req, res) => {
 // Langkah 1: cek username rahasia, apakah sudah punya password
 app.post('/api/member/check', async (req, res) => {
     try {
-        const member = await db.orm.Member.where({ usernameDefault: req.body.username }).first();
+        const member = await db.orm.public.Member.where({ usernameDefault: req.body.username }).first();
         if (!member) return res.status(404).json({ message: 'Username tidak ditemukan' });
         res.json({ success: true, nama: member.nama, punyaPassword: Boolean(member.passwordPribadi) });
     } catch (error) {
@@ -111,12 +112,12 @@ app.post('/api/member/setup-password', async (req, res) => {
         return res.status(400).json({ message: 'Password minimal 4 karakter' });
     }
     try {
-        const member = await db.orm.Member.where({ usernameDefault: username }).first();
+        const member = await db.orm.public.Member.where({ usernameDefault: username }).first();
         if (!member) return res.status(404).json({ message: 'Username tidak ditemukan' });
         if (member.passwordPribadi) {
             return res.status(409).json({ message: 'Password sudah dibuat. Silakan login.' });
         }
-        const updated = await db.orm.Member.where({ id: member.id }).update({
+        const updated = await db.orm.public.Member.where({ id: member.id }).update({
             passwordPribadi: newPassword,
             sudahDibaca: 1,
         });
@@ -130,7 +131,7 @@ app.post('/api/member/setup-password', async (req, res) => {
 app.post('/api/member/login', async (req, res) => {
     const { username, password } = req.body;
     try {
-        const member = await db.orm.Member.where({ usernameDefault: username }).first();
+        const member = await db.orm.public.Member.where({ usernameDefault: username }).first();
         if (!member) return res.status(404).json({ message: 'Username tidak ditemukan' });
         if (!member.passwordPribadi) {
             return res.status(409).json({ message: 'Password belum dibuat' });
@@ -138,7 +139,7 @@ app.post('/api/member/login', async (req, res) => {
         if (member.passwordPribadi !== password) {
             return res.status(401).json({ message: 'Password salah' });
         }
-        await db.orm.Member.where({ id: member.id }).update({ sudahDibaca: 1 });
+        await db.orm.public.Member.where({ id: member.id }).update({ sudahDibaca: 1 });
         res.json({ success: true, member: publicMember({ ...member, sudahDibaca: 1 }) });
     } catch (error) {
         res.status(500).json({ message: error.message });
