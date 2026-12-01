@@ -5,7 +5,7 @@ import { db } from './prisma/db.js';
 
 const app = express();
 app.use(cors({
-    origin: ["http://localhost:5173", "http://radiance26.vercel.app"],
+    origin: ["http://localhost:5173", "https://radiance26.vercel.app"],
     methods: ["POST", "GET", "PUT", "PATCH"],
 }));
 app.use(express.json());
