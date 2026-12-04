@@ -21,7 +21,7 @@ if (missingEnv.length > 0) {
 
 const app = express();
 app.use(cors({
-    origin: ['http://localhost:5173', 'https://radiance26.vercel.app', 'https://radience-fe.vercel.app'],
+    origin: ['http://localhost:5173', 'https://radiance26.vercel.app', 'https://radiance-tws26.vercel.app/'],
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], // DELETE sebelumnya hilang
     allowedHeaders: ['Content-Type', 'x-admin-password'],
 }));
